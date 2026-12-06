@@ -1,0 +1,128 @@
+.transfer-confirmation-page {
+  width: 100%;
+  padding: 25px 24px;
+  box-sizing: border-box;
+}
+
+.confirmation-heading {
+  margin-bottom: 30px;
+}
+
+.confirmation-heading h1 {
+  color: #280008;
+  font-size: 27px;
+  margin: 0 0 8px;
+}
+
+.confirmation-heading p {
+  color: #8490a0;
+  font-size: 14px;
+  margin: 0;
+}
+
+.confirmation-card {
+  background: white;
+  border: 1px solid #e9edf2;
+  border-radius: 12px;
+  padding: 35px;
+  max-width: 650px;
+  min-height: 400px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.success-badge {
+  background: #e5f5ef;
+  color: #269875;
+  border-radius: 25px;
+  padding: 10px 18px;
+  width: fit-content;
+  margin: 0 auto 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.confirmation-card > h2 {
+  text-align: center;
+  font-size: 35px;
+  color: #280008;
+  margin: 0 0 10px;
+}
+.success-description {
+  text-align: center;
+  color: #8490a0;
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+.confirmation-details {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin: 0 auto 55px;
+  max-width: 450px;
+}
+
+.confirmation-details span {
+  color: #8993a1;
+  font-size: 12px;
+}
+
+.confirmation-details p {
+  color: #657184;
+  font-size: 13px;
+  margin: 5px 0 0;
+}
+
+.confirmation-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.confirmation-buttons button {
+  padding: 13px 20px;
+  min-width: 180px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.back-overview-btn {
+  background: #280008;
+  color: white;
+  border: 1px solid #280008;
+}
+
+.back-overview-btn:hover {
+  background: #5c0113;  
+  
+}
+.another-transfer-btn {
+  background: white;
+  color: #280008;
+  border: 1px solid #e2e6ec;
+}
+
+.another-transfer-btn:hover {
+  background: #f5f7fa;
+}
+
+@media (max-width: 600px) {
+  .transfer-confirmation-page {
+    padding: 18px 12px;
+  }
+
+  .confirmation-card {
+    padding: 25px 15px;
+  }
+
+  .confirmation-buttons {
+    flex-direction: column;
+  }
+
+  .confirmation-buttons button {
+    width: 100%;
+  }
+}

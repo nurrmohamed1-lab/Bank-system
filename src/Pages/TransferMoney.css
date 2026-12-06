@@ -1,0 +1,160 @@
+
+.transfer-page {
+  width: 100%;
+  padding: 25px 24px;
+  box-sizing: border-box;
+}
+
+.transfer-heading {
+  margin-bottom: 25px;
+}
+
+.transfer-heading h1 {
+  font-size: 27px;
+  color: #280008;
+  margin: 0 0 8px;
+}
+
+.transfer-heading p {
+  color: #8490a0;
+  font-size: 14px;
+  margin: 0;
+}
+
+.transfer-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.transfer-form-card,
+.transfer-summary-card {
+  background: #fff;
+  border: 1px solid #e9edf2;
+  border-radius: 12px;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+.transfer-form-card h3,
+.transfer-summary-card h3 {
+  color: #280008;
+  font-size: 17px;
+  margin: 0 0 25px;
+}
+
+.transfer-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+}
+
+.transfer-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #280008;
+  margin-bottom: 9px;
+}
+
+.transfer-field input,
+.transfer-field select {
+  width: 100%;
+  height: 43px;
+  padding: 0 12px;
+  border: 1px solid #e2e6ec;
+  border-radius: 7px;
+  outline: none;
+  color: #465366;
+  background: white;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.transfer-field input:focus,
+.transfer-field select:focus {
+  border-color: #280008;
+}
+
+.transfer-field small {
+  color: #8993a1;
+  margin-top: 7px;
+  font-size: 11px;
+}
+
+.confirm-transfer-btn {
+  margin-top: 20px;
+  background: #5c0113;
+  color:white;
+  border: none;
+  border-radius: 7px;
+  padding: 13px 20px;
+  min-width: 160px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.confirm-transfer-btn:hover {
+  background: #280008;  
+}
+
+.confirm-transfer-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.transfer-error {
+  color: #d33b3b;
+  font-size: 13px;
+}
+
+.transfer-summary-card {
+  min-height: 250px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.summary-row span {
+  color: #B89B4f;
+}
+
+.summary-row strong {
+  color: #280008;
+}
+
+.summary-balance {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #B89B4f;
+  font-size: 12px;
+}
+
+.summary-balance p {
+  margin: 0 0 5px;
+}
+
+@media (max-width: 900px) {
+  .transfer-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .transfer-page {
+    padding: 18px 12px;
+  }
+
+  .transfer-form-card,
+  .transfer-summary-card {
+    padding: 18px;
+  }
+}

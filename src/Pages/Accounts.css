@@ -1,0 +1,290 @@
+
+.accounts-page {
+  width: 100%;
+  padding: 28px 32px;
+  box-sizing: border-box;
+  background: #f6f7fa;
+  color: #17243a;
+  font-family: Arial, sans-serif;
+}
+
+/* Heading */
+
+.accounts-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.accounts-heading h1 {
+  font-size: 25px;
+  margin: 0 0 8px;
+  color: #263248;
+}
+
+.accounts-heading p {
+  margin: 0;
+  font-size: 12px;
+  color: #929bad;
+}
+
+.request-account-btn {
+  background: #280008;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 13px 20px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* Bank Accounts */
+
+.bank-accounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.bank-account-card {
+  background: white;
+  border-radius: 12px;
+  padding: 23px;
+  min-width: 0;
+  border: 1px solid #f0edf0;
+}
+
+.bank-account-card span {
+  font-size: 12px;
+  color: #929bad;
+}
+
+.bank-account-card h2 {
+  font-size: 27px;
+  margin: 17px 0 12px;
+  color: #280008;
+}
+
+.bank-account-card small {
+  font-size: 10px;
+  color: #929bad;
+}
+
+.primary-account {
+  background: #280008;
+  border-color: #280008;
+}
+
+.primary-account span,
+.primary-account small {
+  color: #e5d4da;
+}
+
+.primary-account h2 {
+  color: white;
+}
+
+/* Filters */
+
+.transaction-filters {
+  display: grid;
+  grid-template-columns: minmax(180px, 2fr) minmax(120px, 0.8fr) minmax(120px, 0.8fr);
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.transaction-search {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.transaction-search span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #596579;
+}
+
+.transaction-search input,
+.transaction-filters select {
+  height: 40px;
+  padding: 0 13px;
+  border: 1px solid #eceef2;
+  border-radius: 7px;
+  background: white;
+  color: #596579;
+  outline: none;
+  font-size: 11px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.transaction-search input:focus,
+.transaction-filters select:focus {
+  border-color: #b99b50;
+}
+
+/* Transaction History */
+
+.transaction-history {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #f0edf0;
+}
+
+.transaction-history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.transaction-history-heading h3 {
+  margin: 0;
+  font-size: 15px;
+  color: #263248;
+}
+
+.transaction-history-heading button {
+  border: none;
+  background: transparent;
+  color: #8c6873;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* Table */
+
+.accounts-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.accounts-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.accounts-table thead {
+  background: #faf9fa;
+}
+
+.accounts-table th {
+  padding: 14px 10px;
+  font-size: 10px;
+  color: #929bad;
+  font-weight: 500;
+}
+
+.accounts-table td {
+  padding: 17px 10px;
+  border-bottom: 1px solid #f1eef0;
+  color: #657084;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.accounts-table td:first-child {
+  color: #344054;
+  font-weight: 600;
+}
+
+.account-positive {
+  color: #39866f !important;
+}
+
+.account-negative {
+  color: #657084 !important;
+}
+
+.account-status {
+  display: inline-block;
+  padding: 6px 13px;
+  border-radius: 20px;
+  background: #e7f4ef;
+  color: #39866f;
+  font-size: 9px;
+}
+
+.no-transactions {
+  text-align: center;
+  padding: 30px !important;
+}
+
+/* Pagination */
+
+.accounts-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  color: #929bad;
+  font-size: 10px;
+}
+
+.accounts-pagination div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.accounts-pagination button {
+  border: none;
+  background: transparent;
+  color: #929bad;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.accounts-pagination .current-page {
+  color: #4b1020;
+  font-weight: bold;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .accounts-page {
+    padding: 20px;
+  }
+
+  .transaction-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .transaction-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 550px) {
+  .bank-accounts {
+    grid-template-columns: 1fr;
+  }
+
+  .accounts-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .transaction-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .transaction-search {
+    grid-column: auto;
+  }
+
+  .accounts-pagination {
+    gap: 15px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

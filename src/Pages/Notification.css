@@ -1,0 +1,150 @@
+
+.notifications-page {
+  width: 100%;
+  padding: 25px 22px;
+  box-sizing: border-box;
+  color: #17243b;
+}
+
+.notifications-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 27px;
+}
+
+.notifications-heading h1 {
+  font-size: 25px;
+  font-weight: 700;
+  margin: 0 0 7px;
+  color: #280008;
+}
+
+.notifications-heading p {
+  font-size: 13px;
+  color: #B89B4F;
+  margin: 0;
+}
+
+.mark-all-btn {
+  background: white;
+  border: 1px solid #e7ebf0;
+  border-radius: 6px;
+  padding: 10px 15px;
+  color: #354258;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mark-all-btn:hover {
+  background: #280008;
+  border-color: #d7dfeb;
+  color: white;
+}
+
+.notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.notification-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 18px;
+  background: white;
+  border: 1px solid #edf0f4;
+  border-radius: 9px;
+  transition: 0.2s;
+}
+
+.notification-card.unread {
+  background: #280008;
+  border-color: #edf3ff;
+}
+
+.notification-content {
+  min-width: 0;
+}
+
+.notification-title-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 9px;
+}
+
+.notification-title-row h3 {
+  color: #B89B4F;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.unread-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #B89B4F;
+  flex-shrink: 0;
+}
+
+.notification-description {
+  font-size: 11px;
+  color: #770219;
+  margin: 0 0 12px;
+}
+
+.notification-reference {
+  font-size: 10px;
+  color: #B89B4F;
+}
+
+.view-details-btn {
+  border: none;
+  background: transparent;
+  color: #B89B4F;
+  font-size: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 8px 0;
+}
+
+.view-details-btn:hover {
+  color: #4d3f1d;
+}
+
+.notification-details {
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid #dfe7f3;
+  color: #66758b;
+  font-size: 11px;
+  line-height: 1.7;
+  max-width: 650px;
+}
+
+@media (max-width: 600px) {
+  .notifications-page {
+    padding: 18px 12px;
+  }
+
+  .notifications-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .notification-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .view-details-btn {
+    align-self: flex-end;
+  }
+}
