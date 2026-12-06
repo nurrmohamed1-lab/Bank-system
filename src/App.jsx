@@ -7,7 +7,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 function App() {
     return (
         <>
-            <BrowserRouter>
+            <BrowserRouter basename="/Bank-system">
                 <Routes>
                     <Route path="/" element={<Login />} />
                     <Route path="/register" element={<RegisterPage />} />
