@@ -1,0 +1,487 @@
+
+/* Apply For Loan Page */
+
+.apply-loan-page {
+  width: 100%;
+  min-width: 0;
+  padding: 28px 30px 40px;
+  color: #280008;
+  background: #f5f6fa;
+  box-sizing: border-box;
+}
+
+/* Page Banner */
+
+.loan-banner {
+  position: relative;
+  overflow: hidden;
+  min-height: 155px;
+  padding: 27px 26px;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #280008, #460c1a);
+  color: white;
+  display: flex;
+  align-items: center;
+}
+
+.loan-banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 750px;
+}
+
+.loan-eyebrow {
+  display: block;
+  color: #c9ae6a;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.loan-banner h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.loan-banner p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #e0d4d6;
+}
+
+.loan-banner-decoration {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgba(193, 160, 79, 0.24);
+  border-radius: 50%;
+  right: 55px;
+  top: -45px;
+}
+
+.loan-banner-decoration::before,
+.loan-banner-decoration::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(193, 160, 79, 0.2);
+  border-radius: 50%;
+}
+
+.loan-banner-decoration::before {
+  inset: 20px;
+}
+
+.loan-banner-decoration::after {
+  inset: 43px;
+}
+
+/* Section Headings */
+
+.loan-types-section {
+  margin-top: 25px;
+}
+
+.loan-section-heading {
+  margin-bottom: 16px;
+}
+
+.loan-section-heading h2,
+.loan-form-heading h2,
+.loan-calculator-card h2 {
+  font-size: 21px;
+  color: #280008;
+  margin-bottom: 7px;
+}
+
+.loan-section-heading p,
+.loan-form-heading p {
+  color: #8791a3;
+  font-size: 12px;
+}
+
+/* Loan Type Cards */
+
+.loan-types-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.loan-type-card {
+  min-width: 0;
+  min-height: 105px;
+  background: white;
+  border: 1px solid #e1e3e8;
+  border-radius: 12px;
+  padding: 13px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  font-family: inherit;
+}
+
+.loan-type-card:hover {
+  border-color: #B89B4F;
+  transform: translateY(-2px);
+}
+
+.loan-type-card.selected {
+  border: 2px solid #B89B4F;
+  padding: 12px;
+}
+
+.loan-type-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #f5efdf;
+  color: #8b6d2e;
+  font-size: 19px;
+}
+
+.loan-type-card strong {
+  font-size: 13px;
+  color: #280008;
+}
+
+.loan-type-card small {
+  font-size: 11px;
+  color: #8791a3;
+}
+
+/* Application + Calculator Layout */
+
+.loan-application-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 18px;
+  align-items: start;
+  margin-top: 22px;
+}
+
+/* Form Card */
+
+.loan-form-card,
+.loan-calculator-card {
+  background: white;
+  border: 1px solid #e4e5e9;
+  border-radius: 13px;
+  padding: 21px;
+  box-shadow: 0 2px 10px rgba(20, 35, 60, 0.025);
+  min-width: 0;
+}
+
+.loan-form-heading {
+  margin-bottom: 20px;
+}
+
+.loan-form-heading p {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.loan-form-heading p strong {
+  color: #8c6d2d;
+}
+
+/* Form Grid */
+
+.loan-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 13px;
+}
+
+.loan-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.loan-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #343c4c;
+}
+
+.loan-field input,
+.loan-field select,
+.loan-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #e0e3e8;
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #fff;
+  color: #280008;
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+  transition: 0.2s;
+}
+
+.loan-field input,
+.loan-field select {
+  height: 43px;
+}
+
+.loan-field textarea {
+  padding: 12px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.loan-field input:focus,
+.loan-field select:focus,
+.loan-field textarea:focus {
+  border-color: #B89B4F;
+  box-shadow: 0 0 0 3px rgba(184, 155, 79, 0.12);
+}
+
+.loan-full-width {
+  grid-column: 1 / -1;
+}
+
+/* Submit Button */
+
+.loan-submit-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 17px;
+}
+
+.loan-submit-button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 8px;
+  background: #280008;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.loan-submit-button:hover {
+  background: #4b0c1b;
+}
+
+.loan-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loan-submit-button span {
+  font-size: 17px;
+}
+
+.loan-submit-row p {
+  font-size: 11px;
+  color: #929bad;
+  line-height: 1.5;
+}
+
+/* Feedback Messages */
+
+.loan-feedback {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.loan-feedback.info {
+  color: #795d1d;
+  background: #faf5e8;
+  border: 1px solid #eee0bd;
+}
+
+.loan-feedback.success {
+  color: #28734b;
+  background: #eaf6ef;
+  border: 1px solid #cce8d6;
+}
+
+.loan-feedback.error {
+  color: #a52c3c;
+  background: #fff0f1;
+  border: 1px solid #f1ced2;
+}
+
+/* Calculator */
+
+.loan-calculator-card {
+  padding: 20px;
+}
+
+.loan-calculator-card h2 {
+  margin-bottom: 5px;
+}
+
+.calculator-subtitle {
+  color: #929bad;
+  font-size: 11px;
+  margin-bottom: 16px;
+}
+
+.monthly-installment {
+  background: #f5efdf;
+  border-radius: 10px;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.monthly-installment span {
+  color: #80672d;
+  font-size: 11px;
+}
+
+.monthly-installment strong {
+  color: #280008;
+  font-size: 26px;
+  overflow-wrap: anywhere;
+}
+
+.calculator-details {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.calculator-details div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.calculator-details span {
+  color: #858c99;
+  font-size: 11px;
+}
+
+.calculator-details strong {
+  font-size: 11px;
+  color: #280008;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.calculator-note {
+  color: #929bad;
+  font-size: 10px;
+  line-height: 1.6;
+  margin-top: 19px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .loan-types-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .loan-application-layout {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}
+
+@media (max-width: 900px) {
+  .loan-application-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .loan-calculator-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .apply-loan-page {
+    padding: 18px 14px 30px;
+  }
+
+  .loan-banner {
+    padding: 22px 17px;
+    min-height: 150px;
+  }
+
+  .loan-banner h1 {
+    font-size: 27px;
+  }
+
+  .loan-banner p {
+    font-size: 11px;
+  }
+
+  .loan-banner-decoration {
+    right: -130px;
+    opacity: 0.5;
+  }
+
+  .loan-types-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .loan-type-card {
+    padding: 11px;
+  }
+
+  .loan-type-card.selected {
+    padding: 10px;
+  }
+
+  .loan-type-card strong {
+    font-size: 12px;
+  }
+
+  .loan-form-card,
+  .loan-calculator-card {
+    padding: 16px;
+  }
+
+  .loan-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .loan-full-width {
+    grid-column: auto;
+  }
+
+  .loan-submit-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .loan-submit-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .monthly-installment strong {
+    font-size: 23px;
+  }
+}

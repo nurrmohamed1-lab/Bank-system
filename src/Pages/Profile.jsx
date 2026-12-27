@@ -2,20 +2,29 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Profile.css";
+
 import Overview from "./Overview";
 import Accounts from "./Accounts";
 import TransferMoney from "./TransferMoney";
 import MyRequests from "./MyRequests";
 import Notification from "./Notification";
+
+import ApplyForLoan from "./ApplyForLoan";
+import MyLoans from "./MyLoans";
+import LoanPayments from "./LoanPayments.jsx";
+
 function Profile() {
   const navigate = useNavigate();
 
-const handleLogout = () => {
-  localStorage.removeItem("user");
-  sessionStorage.removeItem("user");
-  navigate("/");
-};
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    sessionStorage.removeItem("user");
+    navigate("/");
+  };
+
   const [activePage, setActivePage] = useState("Overview");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [loansOpen, setLoansOpen] = useState(false);
 
   // Get logged-in user
   const savedUser = JSON.parse(
@@ -38,10 +47,28 @@ const handleLogout = () => {
     { icon: "♧", label: "Notifications" },
   ];
 
+  const loanItems = [
+    { icon: "+", label: "Apply for a Loan" },
+    { icon: "▤", label: "My Loans" },
+    { icon: "↗", label: "Loan Payments" },
+  ];
+
+  const handleLoanPage = (page) => {
+    setActivePage(page);
+    setMenuOpen(false);
+  };
+
   return (
     <div className="profile-layout">
 
-      <aside className="sidebar">
+      {menuOpen && (
+        <div
+          className="sidebar-overlay"
+          onClick={() => setMenuOpen(false)}
+        ></div>
+      )}
+
+      <aside className={`sidebar ${menuOpen ? "mobile-open" : ""}`}>
 
         <div className="logo">
           <h2>RSW</h2>
@@ -63,7 +90,10 @@ const handleLogout = () => {
                 "menu-item " +
                 (activePage === item.label ? "active" : "")
               }
-              onClick={() => setActivePage(item.label)}
+              onClick={() => {
+                setActivePage(item.label);
+                setMenuOpen(false);
+              }}
             >
               <span className="menu-icon">
                 {item.icon}
@@ -72,6 +102,56 @@ const handleLogout = () => {
               <span>{item.label}</span>
             </div>
           ))}
+
+          {/* Loans Dropdown */}
+
+          <div className="loans-menu">
+
+            <div
+              className={
+                "menu-item loans-main " +
+                (
+                  loansOpen ||
+                  loanItems.some(item => item.label === activePage)
+                    ? "active"
+                    : ""
+                )
+              }
+              onClick={() => setLoansOpen(!loansOpen)}
+            >
+              <span className="menu-icon">♧</span>
+
+              <span>Loans</span>
+
+              <span className="loans-arrow">
+                {loansOpen ? "⌃" : "⌄"}
+              </span>
+            </div>
+
+            {loansOpen && (
+              <div className="loans-submenu">
+
+                {loanItems.map((item) => (
+                  <div
+                    key={item.label}
+                    className={
+                      "submenu-item " +
+                      (activePage === item.label ? "selected" : "")
+                    }
+                    onClick={() => handleLoanPage(item.label)}
+                  >
+                    <span className="submenu-icon">
+                      {item.icon}
+                    </span>
+
+                    <span>{item.label}</span>
+                  </div>
+                ))}
+
+              </div>
+            )}
+
+          </div>
 
         </nav>
 
@@ -98,18 +178,16 @@ const handleLogout = () => {
 
         <header className="top-header">
 
+          <button
+            className="mobile-menu-toggle"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? "✕" : "☰"}
+          </button>
+
           <span>Personal / Customer profile</span>
 
           <div className="header-right">
-
-            <div className="search-box">
-              {/* <span>⌕</span>
-
-              <input
-                type="text"
-                placeholder="Search workspace..."
-              /> */}
-            </div>
 
             <span className="notification">♧</span>
 
@@ -129,13 +207,25 @@ const handleLogout = () => {
           {activePage === "Overview" && <Overview />}
 
           {activePage === "Accounts & activity" && <Accounts />}
+
           {activePage === "Transfer money" && (
-                  <TransferMoney
-    onBackToOverview={() => setActivePage("Overview")}
-  />
-)}
-{activePage === "My requests" && <MyRequests/>}
-{activePage ==="Notifications" && <Notification/>}
+            <TransferMoney
+              onBackToOverview={() => setActivePage("Overview")}
+            />
+          )}
+
+          {activePage === "My requests" && <MyRequests />}
+
+          {activePage === "Notifications" && <Notification />}
+
+          {/* Loans Pages */}
+
+          {activePage === "Apply for a Loan" && <ApplyForLoan />}
+
+          {activePage === "My Loans" && <MyLoans />}
+
+          {activePage === "Loan Payments" && <LoanPayments />}
+
         </div>
 
       </main>

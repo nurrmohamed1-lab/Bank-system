@@ -1,0 +1,716 @@
+
+/* Loan Payments Page */
+
+.loan-payments-page {
+  width: 100%;
+  min-width: 0;
+  padding: 28px 30px 40px;
+  background: #f5f6fa;
+  color: #280008;
+  box-sizing: border-box;
+}
+
+/* Banner */
+
+.payments-banner {
+  position: relative;
+  overflow: hidden;
+  min-height: 142px;
+  padding: 25px 24px;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #280008, #460c1a);
+  color: white;
+  display: flex;
+  align-items: center;
+}
+
+.payments-banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 750px;
+}
+
+.payments-eyebrow {
+  display: block;
+  color: #c9ae6a;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 13px;
+}
+
+.payments-banner h1 {
+  font-size: 35px;
+  color: white;
+  margin-bottom: 9px;
+}
+
+.payments-banner p {
+  color: #e0d4d6;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.payments-banner-decoration {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  right: 50px;
+  top: -55px;
+  border: 1px solid rgba(193, 160, 79, 0.25);
+  border-radius: 50%;
+}
+
+.payments-banner-decoration::before,
+.payments-banner-decoration::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(193, 160, 79, 0.2);
+  border-radius: 50%;
+}
+
+.payments-banner-decoration::before {
+  inset: 20px;
+}
+
+.payments-banner-decoration::after {
+  inset: 43px;
+}
+
+/* Loan Summary */
+
+.loan-summary-card,
+.payment-schedule-card,
+.make-payment-card,
+.payment-history-card {
+  min-width: 0;
+  background: white;
+  border: 1px solid #e3e5e9;
+  border-radius: 13px;
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(20, 35, 60, 0.025);
+}
+
+.loan-summary-card {
+  margin-top: 20px;
+}
+
+.loan-summary-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.loan-summary-heading h2 {
+  font-size: 18px;
+  color: #280008;
+  margin-bottom: 6px;
+}
+
+.loan-summary-heading p {
+  font-size: 12px;
+  color: #858c99;
+}
+
+.loan-status,
+.installment-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.loan-status.approved,
+.installment-status.paid {
+  background: #f5efdf;
+  color: #80672d;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Summary Grid */
+
+.loan-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 14px;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.summary-item span,
+.installment-grid span {
+  font-size: 11px;
+  color: #858c99;
+}
+
+.summary-item strong,
+.installment-grid strong {
+  font-size: 13px;
+  color: #280008;
+  overflow-wrap: anywhere;
+}
+
+/* Installment Overview */
+
+.installment-overview {
+  background: #f8f3e8;
+  border-radius: 9px;
+  padding: 12px;
+}
+
+.installment-overview h3 {
+  font-size: 12px;
+  color: #80672d;
+  margin-bottom: 13px;
+}
+
+.installment-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.installment-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+/* Main Two Column Layout */
+
+.payments-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 16px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+/* Section Headings */
+
+.payment-section-heading {
+  margin-bottom: 13px;
+}
+
+.payment-section-heading h2,
+.make-payment-card h2 {
+  color: #280008;
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.payment-section-heading p,
+.payment-card-description {
+  font-size: 11px;
+  color: #858c99;
+  line-height: 1.5;
+}
+
+/* Payment Schedule Table */
+
+.schedule-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.schedule-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 590px;
+  text-align: left;
+}
+
+.schedule-table thead {
+  background: #f5f6f7;
+}
+
+.schedule-table th {
+  padding: 10px 9px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #687384;
+  white-space: nowrap;
+}
+
+.schedule-table td {
+  padding: 13px 9px;
+  font-size: 11px;
+  color: #465164;
+  border-bottom: 1px solid #f0f1f3;
+  white-space: nowrap;
+}
+
+.schedule-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.schedule-table td strong {
+  font-size: 11px;
+  color: #280008;
+}
+
+.installment-status.upcoming {
+  background: #f1f2f3;
+  color: #727c89;
+}
+
+/* Schedule Toggle */
+
+.schedule-toggle-button {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 35px;
+  padding: 0 11px;
+  color: #80672d;
+  background: white;
+  border: 1px solid #ded6c4;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.schedule-toggle-button:hover {
+  background: #f8f3e8;
+}
+
+.schedule-toggle-button span {
+  font-size: 15px;
+}
+
+/* Make a Payment */
+
+.make-payment-card h2 {
+  margin-bottom: 5px;
+}
+
+.payment-card-description {
+  margin-bottom: 15px;
+}
+
+.payment-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 13px;
+  min-width: 0;
+}
+
+.payment-field label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #343c4c;
+}
+
+.payment-field input,
+.payment-field select {
+  height: 39px;
+  min-width: 0;
+  width: 100%;
+  padding: 0 10px;
+  border: 1px solid #e0e3e8;
+  border-radius: 7px;
+  color: #280008;
+  background: #fff;
+  outline: none;
+  font-family: inherit;
+  font-size: 11px;
+  transition: 0.2s;
+}
+
+.payment-field input:focus,
+.payment-field select:focus {
+  border-color: #B89B4F;
+  box-shadow: 0 0 0 3px rgba(184, 155, 79, 0.12);
+}
+
+.payment-field select:disabled {
+  background: #f3f4f5;
+  cursor: not-allowed;
+}
+
+/* Payment Total */
+
+.payment-total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #f8f3e8;
+  border-radius: 8px;
+  padding: 11px;
+  margin-top: 3px;
+}
+
+.payment-total-row span {
+  color: #80672d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.payment-total-row strong {
+  color: #280008;
+  font-size: 15px;
+}
+
+/* Feedback */
+
+.payment-feedback {
+  padding: 10px;
+  margin-top: 12px;
+  border-radius: 7px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.payment-feedback.info {
+  background: #faf5e8;
+  color: #795d1d;
+  border: 1px solid #eee0bd;
+}
+
+.payment-feedback.success {
+  background: #eaf6ef;
+  color: #28734b;
+  border: 1px solid #cce8d6;
+}
+
+.payment-feedback.error {
+  background: #fff0f1;
+  color: #a52c3c;
+  border: 1px solid #f1ced2;
+}
+
+/* Pay Button */
+
+.pay-now-button {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 7px;
+  background: #280008;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pay-now-button:hover {
+  background: #4b0c1b;
+}
+
+.pay-now-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pay-now-button span {
+  font-size: 16px;
+}
+
+/* Payment History */
+
+.payment-history-card {
+  margin-top: 20px;
+}
+
+.payment-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.payment-history-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 16px;
+  background: #f7f7f5;
+  border-radius: 8px;
+  padding: 11px 12px;
+}
+
+.history-payment-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.history-payment-info strong {
+  font-size: 11px;
+  color: #280008;
+  overflow-wrap: anywhere;
+}
+
+.history-payment-info span {
+  font-size: 10px;
+  color: #858c99;
+}
+
+.history-amount {
+  font-size: 12px;
+  color: #280008;
+  white-space: nowrap;
+}
+
+.receipt-button {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid #ded6c4;
+  border-radius: 7px;
+  background: white;
+  color: #80672d;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.receipt-button:hover {
+  background: #f8f3e8;
+}
+
+.empty-payment-history {
+  padding: 20px;
+  border-radius: 8px;
+  background: #f7f7f5;
+  text-align: center;
+  font-size: 12px;
+  color: #858c99;
+}
+
+/* Receipt Modal */
+
+.receipt-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(25, 0, 6, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.receipt-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  border-radius: 14px;
+  padding: 28px 24px 24px;
+  text-align: center;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.receipt-close-button {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: #f5f6fa;
+  color: #280008;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.receipt-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 13px;
+  border-radius: 50%;
+  background: #f5efdf;
+  color: #80672d;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.receipt-modal h2 {
+  color: #280008;
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.receipt-subtitle {
+  color: #858c99;
+  font-size: 11px;
+}
+
+.receipt-amount {
+  padding: 16px 0;
+  color: #280008;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.receipt-details {
+  border-top: 1px solid #eeeeee;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  text-align: left;
+}
+
+.receipt-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.receipt-details span {
+  color: #858c99;
+  font-size: 11px;
+}
+
+.receipt-details strong {
+  color: #280008;
+  font-size: 11px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.receipt-details .receipt-paid-status {
+  color: #80672d;
+}
+
+.receipt-done-button {
+  width: 100%;
+  min-height: 41px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 7px;
+  background: #280008;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.receipt-done-button:hover {
+  background: #4b0c1b;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .payments-main-grid {
+    grid-template-columns: minmax(0, 1fr) 290px;
+  }
+
+  .loan-summary-grid,
+  .installment-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 15px;
+  }
+}
+
+@media (max-width: 850px) {
+  .payments-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .loan-summary-grid,
+  .installment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .loan-payments-page {
+    padding: 18px 14px 30px;
+  }
+
+  .payments-banner {
+    min-height: 145px;
+    padding: 21px 17px;
+  }
+
+  .payments-banner h1 {
+    font-size: 27px;
+  }
+
+  .payments-banner p {
+    font-size: 11px;
+  }
+
+  .payments-banner-decoration {
+    right: -130px;
+    opacity: 0.5;
+  }
+
+  .loan-summary-card,
+  .payment-schedule-card,
+  .make-payment-card,
+  .payment-history-card {
+    padding: 14px;
+  }
+
+  .loan-summary-grid,
+  .installment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+
+  .loan-summary-heading {
+    align-items: flex-start;
+  }
+
+  .payment-history-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .history-amount {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .receipt-button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .receipt-modal {
+    padding: 25px 17px 18px;
+  }
+}

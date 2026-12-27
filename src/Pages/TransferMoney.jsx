@@ -178,8 +178,8 @@ if (transferComplete && transferDetails) {
 
               <input
                 type="number"
-                min="0.01"
-                step="0.01"
+                min="0.0"
+                step="100.00"
                 placeholder="$500.00"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}

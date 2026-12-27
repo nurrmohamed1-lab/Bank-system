@@ -183,12 +183,12 @@ function Login() {
 
           </form>
 
-          <p className="login-register-link">
+          {/* <p className="login-register-link">
             New to RSW?
             <Link to="/register" className="register-link">
               Create an account
             </Link>
-          </p>
+          </p> */}
 
         </div>
 
