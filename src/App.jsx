@@ -1,7 +1,7 @@
 import { useState } from 'react'
-// import RegisterPage from './Pages/RegisterPage'
 import Login from './Pages/Login'
 import Profile from './Pages/Profile'
+import ForgetPassword from './Pages/ForgetPassword'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
 function App() {
@@ -10,8 +10,12 @@ function App() {
             <BrowserRouter basename="/Bank-system">
                 <Routes>
                     <Route path="/" element={<Login />} />
-                    {/* <Route path="/register" element={<RegisterPage />} /> */}
+                    <Route
+  path="/ForgetPassword"
+  element={<ForgetPassword />}
+/>
                     <Route path="/profile" element={<Profile />} />
+                    
                 </Routes>
             </BrowserRouter>
         </>

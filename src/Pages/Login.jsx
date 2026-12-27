@@ -163,9 +163,9 @@ function Login() {
                 <span>Remember this device</span>
               </label>
 
-              <a href="#forgot-password">
-                Forgot password?
-              </a>
+              <Link to="/ForgetPassword"> Forgot password?</Link>
+               
+              
 
             </div>
 
